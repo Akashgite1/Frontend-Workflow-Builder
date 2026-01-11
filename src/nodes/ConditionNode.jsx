@@ -1,7 +1,7 @@
 import BaseNode from "./BaseNode"
 
-const ConditionNode = () => (
-  <BaseNode title="Condition" color="border-yellow-500" />
-)
+const ConditionNode = ({ id, data }) => {
+  return <BaseNode id={id} data={data} />
+}
 
 export default ConditionNode

@@ -25,11 +25,35 @@ const nodeTypes = {
   condition: ConditionNode,
 }
 
+const colorMap = {
+  trigger: "border-green-500",
+  action: "border-blue-500",
+  condition: "border-yellow-500",
+}
+
 const Workflow = () => {
   const [nodes, setNodes, onNodesChange] = useNodesState([])
   const [edges, setEdges, onEdgesChange] = useEdgesState([])
 
   const navigate = useNavigate()
+
+  // ✅ handlers MUST be inside component
+  // const updateNodeLabel = useCallback((id, value) => {
+  //   setNodes((nds) =>
+  //     nds.map((node) =>
+  //       node.id === id
+  //         ? { ...node, data: { ...node.data, label: value } }
+  //         : node
+  //     )
+  //   )
+  // }, [])
+
+  // const deleteNode = useCallback((id) => {
+  //   setNodes((nds) => nds.filter((node) => node.id !== id))
+  //   setEdges((eds) =>
+  //     eds.filter((edge) => edge.source !== id && edge.target !== id)
+  //   )
+  // }, [])
 
   const onConnect = useCallback(
     (params) => setEdges((eds) => addEdge(params, eds)),
@@ -42,31 +66,54 @@ const Workflow = () => {
   }
 
   const addNode = (type) => {
+    const nodeId = getId()
+
     const newNode = {
-      id: getId(),
+      id: nodeId,
       type,
       position: { x: 250, y: Math.random() * 400 },
-      data: {},
+      data: {
+        label: `${type} node`,
+        color: colorMap[type],
+      },
     }
+
     setNodes((nds) => [...nds, newNode])
   }
+
+  // ✅ Inject handlers into nodes (runtime only)
+  // useEffect(() => {
+  //   setNodes((nds) =>
+  //     nds.map((node) => ({
+  //       ...node,
+  //       data: {
+  //         ...node.data,
+  //         onLabelChange: updateNodeLabel,
+  //         onDelete: deleteNode,
+  //       },
+  //     }))
+  //   )
+  // }, [updateNodeLabel, deleteNode])
 
   // ✅ Load workflow
   useEffect(() => {
     const saved = JSON.parse(localStorage.getItem("workflow"))
-    if (saved) {
-      setNodes(saved.nodes || [])
-      setEdges(saved.edges || [])
-    }
+    if (!saved) return
+
+    setNodes(saved.nodes || [])
+    setEdges(saved.edges || [])
   }, [])
 
-  // ✅ Save workflow safely
+  // ✅ Save workflow (SERIALIZABLE ONLY)
   useEffect(() => {
     const cleanNodes = nodes.map(({ id, type, position, data }) => ({
       id,
       type,
       position,
-      data,
+      data: {
+        label: data.label,
+        color: data.color,
+      },
     }))
 
     const cleanEdges = edges.map(

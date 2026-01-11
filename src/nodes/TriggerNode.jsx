@@ -1,7 +1,7 @@
 import BaseNode from "./BaseNode"
 
-const TriggerNode = () => (
-  <BaseNode title="Trigger" color="border-green-500" />
-)
+const TriggerNode = ({ id, data }) => {
+  return <BaseNode id={id} data={data} />
+}
 
 export default TriggerNode

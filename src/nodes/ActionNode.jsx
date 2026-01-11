@@ -1,7 +1,7 @@
 import BaseNode from "./BaseNode"
 
-const ActionNode = () => (
-  <BaseNode title="Action" color="border-blue-500" />
-)
+const ActionNode = ({ id, data }) => {
+  return <BaseNode id={id} data={data} />
+}
 
 export default ActionNode
