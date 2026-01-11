@@ -38,7 +38,7 @@ const Workflow = () => {
 
   const handleLogout = () => {
     logoutUser()
-    navigate("/login")
+    navigate("/")
   }
 
   const addNode = (type) => {
