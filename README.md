@@ -11,10 +11,10 @@ The project includes:
 ---
 
 ## 🚀 Live Demo
-🔗 **Vercel Deployment:** [Add your Vercel link here]
+🔗 **Netlify Deployment:** https://frontend-workflow-builder.netlify.app/
 
 ## 📦 GitHub Repository
-🔗 **Repository:** [Add your GitHub repo link here]
+🔗 **Repository:** https://github.com/Akashgite1/Frontend-Workflow-Builder.git
 
 ---
 
@@ -99,8 +99,8 @@ tailwind.config.js
 
 1. Clone the repository:
 ```bash
-git clone https://github.com/yourusername/demanual-ai-frontend.git
-cd demanual-ai-frontend
+git clone https://github.com/Akashgite1/Frontend-Workflow-Builder.git
+cd Frontend-Workflow-Builder
 ```
 
 2. Install dependencies:
@@ -148,3 +148,4 @@ This project is part of the Demanual AI assignment. All rights reserved.
 ## 💬 Support
 
 For questions or issues, please create an issue in the GitHub repository.
+
